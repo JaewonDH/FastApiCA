@@ -1,0 +1,76 @@
+INFO:     Started server process [22108]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[시작] Agent System API v1.0.0 서버를 시작합니다.
+INFO:     127.0.0.1:62273 - "GET /docs HTTP/1.1" 200 OK
+2026-03-15 15:09:37,791 INFO sqlalchemy.engine.Engine select sys_context( 'userenv', 'current_schema' ) from dual
+2026-03-15 15:09:37,791 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-03-15 15:09:37,809 INFO sqlalchemy.engine.Engine SELECT value FROM v$parameter WHERE name = 'compatible'
+2026-03-15 15:09:37,809 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-03-15 15:09:37,815 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-15 15:09:37,825 INFO sqlalchemy.engine.Engine SELECT "TB_USER_SYNC".user_id AS "TB_USER_SYNC_user_id", "TB_USER_SYNC".user_nm AS "TB_USER_SYNC_user_nm", "TB_USER_SYNC".email AS "TB_USER_SYNC_email", "TB_USER_SYNC".dept_nm AS "TB_USER_SYNC_dept_nm", "TB_USER_SYNC".emp_no AS "TB_USER_SYNC_emp_no", "TB_USER_SYNC".ext_system_id AS "TB_USER_SYNC_ext_system_id", "TB_USER_SYNC".sync_status AS "TB_USER_SYNC_sync_status", "TB_USER_SYNC".sync_dt AS "TB_USER_SYNC_sync_dt", "TB_USER_SYNC".use_yn AS "TB_USER_SYNC_use_yn", "TB_USER_SYNC".reg_dt AS "TB_USER_SYNC_reg_dt", "TB_USER_SYNC".upd_dt AS "TB_USER_SYNC_upd_dt" 
+FROM "TB_USER_SYNC" 
+WHERE "TB_USER_SYNC".user_id = :pk_1
+2026-03-15 15:09:37,825 INFO sqlalchemy.engine.Engine [generated in 0.00019s] {'pk_1': 'txtest_user'}
+2026-03-15 15:09:37,871 INFO sqlalchemy.engine.Engine INSERT INTO "TB_USER_SYNC" (user_id, user_nm, email, dept_nm, emp_no, ext_system_id, sync_status, sync_dt, use_yn, reg_dt, upd_dt) VALUES (:user_id, :user_nm, :email, :dept_nm, :emp_no, :ext_system_id, :sync_status, :sync_dt, :use_yn, :reg_dt, :upd_dt)
+2026-03-15 15:09:37,871 INFO sqlalchemy.engine.Engine [generated in 0.00028s] {'user_id': 'txtest_user', 'user_nm': '트랜잭션테스트', 'email': 'tx@test.com', 'dept_nm': None, 'emp_no': None, 'ext_system_id': 'SYS01', 'sync_status': 'SUCCESS', 'sync_dt': datetime.datetime(2026, 3, 15, 15, 9, 37, 677083), 'use_yn': 'Y', 'reg_dt': datetime.datetime(2026, 3, 15, 15, 9, 37, 677083), 'upd_dt': None}
+2026-03-15 15:09:37,877 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     127.0.0.1:63317 - "POST /api/v1/users/sync HTTP/1.1" 200 OK
+2026-03-15 15:09:39,955 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-15 15:09:39,957 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM "TB_USER_SYNC" 
+WHERE "TB_USER_SYNC".user_id = :user_id_1
+2026-03-15 15:09:39,957 INFO sqlalchemy.engine.Engine [generated in 0.00022s] {'user_id_1': 'txtest_user'}
+2026-03-15 15:09:39,962 INFO sqlalchemy.engine.Engine INSERT INTO "TB_AGENT" (agent_id, agent_nm, agent_desc, task_no, team_nm, charge_nm, group1_cd, group2_cd, agent_status_cd, owner_user_id, del_yn, del_dt, del_user_id, reg_dt, upd_dt, reg_user_id, upd_user_id) VALUES (:agent_id, :agent_nm, :agent_desc, :task_no, :team_nm, :charge_nm, :group1_cd, :group2_cd, :agent_status_cd, :owner_user_id, :del_yn, :del_dt, :del_user_id, :reg_dt, :upd_dt, :reg_user_id, :upd_user_id)
+2026-03-15 15:09:39,962 INFO sqlalchemy.engine.Engine [generated in 0.00031s] {'agent_id': 'f9fce550-3646-4dd3-8f09-a176410ca3c9', 'agent_nm': '트랜잭션 테스트 에이전트', 'agent_desc': '트랜잭션 정상 케이스', 'task_no': None, 'team_nm': None, 'charge_nm': None, 'group1_cd': None, 'group2_cd': None, 'agent_status_cd': 'PENDING', 'owner_user_id': 'txtest_user', 'del_yn': 'N', 'del_dt': None, 'del_user_id': None, 'reg_dt': datetime.datetime(2026, 3, 15, 15, 9, 39, 960746), 'upd_dt': None, 'reg_user_id': 'txtest_user', 'upd_user_id': None}
+2026-03-15 15:09:39,967 INFO sqlalchemy.engine.Engine INSERT INTO "TB_AGENT_MEMBER" (agent_member_id, agent_id, user_id, role_cd, use_yn, reg_dt, upd_dt, reg_user_id, upd_user_id) VALUES ("SEQ_AGENT_MEMBER_ID".nextval, :agent_id, :user_id, :role_cd, :use_yn, :reg_dt, :upd_dt, :reg_user_id, :upd_user_id) RETURNING "TB_AGENT_MEMBER".agent_member_id INTO :ret_0
+2026-03-15 15:09:39,967 INFO sqlalchemy.engine.Engine [generated in 0.00029s] {'agent_id': 'f9fce550-3646-4dd3-8f09-a176410ca3c9', 'user_id': 'txtest_user', 'role_cd': 'AGENT_OWNER', 'use_yn': 'Y', 'reg_dt': datetime.datetime(2026, 3, 15, 15, 9, 39, 965597), 'upd_dt': None, 'reg_user_id': 'txtest_user', 'upd_user_id': None, 'ret_0': <oracledb.Var of type DB_TYPE_VARCHAR with value None>}
+2026-03-15 15:09:39,971 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     127.0.0.1:63320 - "POST /api/v1/agents/ HTTP/1.1" 201 Created
+2026-03-15 15:09:42,021 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-15 15:09:42,022 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM "TB_AGENT" 
+WHERE "TB_AGENT".agent_id = :agent_id_1
+2026-03-15 15:09:42,022 INFO sqlalchemy.engine.Engine [generated in 0.00027s] {'agent_id_1': 'f9fce550-3646-4dd3-8f09-a176410ca3c9'}
+2026-03-15 15:09:42,025 INFO sqlalchemy.engine.Engine SELECT "TB_AGENT_MEMBER".agent_member_id, "TB_AGENT_MEMBER".agent_id, "TB_AGENT_MEMBER".user_id, "TB_AGENT_MEMBER".role_cd, "TB_AGENT_MEMBER".use_yn, "TB_AGENT_MEMBER".reg_dt, "TB_AGENT_MEMBER".upd_dt, "TB_AGENT_MEMBER".reg_user_id, "TB_AGENT_MEMBER".upd_user_id 
+FROM "TB_AGENT_MEMBER" 
+WHERE "TB_AGENT_MEMBER".agent_id = :agent_id_1 AND "TB_AGENT_MEMBER".use_yn = :use_yn_1
+2026-03-15 15:09:42,025 INFO sqlalchemy.engine.Engine [generated in 0.00031s] {'agent_id_1': 'f9fce550-3646-4dd3-8f09-a176410ca3c9', 'use_yn_1': 'Y'}
+2026-03-15 15:09:42,028 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     127.0.0.1:63322 - "GET /api/v1/agents/f9fce550-3646-4dd3-8f09-a176410ca3c9/members HTTP/1.1" 200 OK
+2026-03-15 15:09:54,382 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-15 15:09:54,383 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT "TB_AGENT".agent_id AS agent_id, "TB_AGENT".agent_nm AS agent_nm, "TB_AGENT".agent_desc AS agent_desc, "TB_AGENT".task_no AS task_no, "TB_AGENT".team_nm AS team_nm, "TB_AGENT".charge_nm AS charge_nm, "TB_AGENT".group1_cd AS group1_cd, "TB_AGENT".group2_cd AS group2_cd, "TB_AGENT".agent_status_cd AS agent_status_cd, "TB_AGENT".owner_user_id AS owner_user_id, "TB_AGENT".del_yn AS del_yn, "TB_AGENT".del_dt AS del_dt, "TB_AGENT".del_user_id AS del_user_id, "TB_AGENT".reg_dt AS reg_dt, "TB_AGENT".upd_dt AS upd_dt, "TB_AGENT".reg_user_id AS reg_user_id, "TB_AGENT".upd_user_id AS upd_user_id 
+FROM "TB_AGENT" 
+WHERE "TB_AGENT".del_yn = :del_yn_1) anon_1
+2026-03-15 15:09:54,383 INFO sqlalchemy.engine.Engine [generated in 0.00015s] {'del_yn_1': 'N'}
+2026-03-15 15:09:54,386 INFO sqlalchemy.engine.Engine SELECT "TB_AGENT".agent_id, "TB_AGENT".agent_nm, "TB_AGENT".agent_desc, "TB_AGENT".task_no, "TB_AGENT".team_nm, "TB_AGENT".charge_nm, "TB_AGENT".group1_cd, "TB_AGENT".group2_cd, "TB_AGENT".agent_status_cd, "TB_AGENT".owner_user_id, "TB_AGENT".del_yn, "TB_AGENT".del_dt, "TB_AGENT".del_user_id, "TB_AGENT".reg_dt, "TB_AGENT".upd_dt, "TB_AGENT".reg_user_id, "TB_AGENT".upd_user_id 
+FROM "TB_AGENT" 
+WHERE "TB_AGENT".del_yn = :del_yn_1 ORDER BY "TB_AGENT".reg_dt DESC
+ OFFSET 0 ROWS
+ FETCH FIRST 20 ROWS ONLY
+2026-03-15 15:09:54,386 INFO sqlalchemy.engine.Engine [generated in 0.00020s] {'del_yn_1': 'N'}
+2026-03-15 15:09:54,388 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     127.0.0.1:51200 - "GET /api/v1/agents/ HTTP/1.1" 200 OK
+2026-03-15 15:09:56,454 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-15 15:09:56,454 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM "TB_USER_SYNC" 
+WHERE "TB_USER_SYNC".user_id = :user_id_1
+2026-03-15 15:09:56,454 INFO sqlalchemy.engine.Engine [cached since 16.5s ago] {'user_id_1': 'NO_SUCH_USER_9999'}
+2026-03-15 15:09:56,455 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:51202 - "POST /api/v1/agents/ HTTP/1.1" 404 Not Found
+2026-03-15 15:09:58,510 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-15 15:09:58,511 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT "TB_AGENT".agent_id AS agent_id, "TB_AGENT".agent_nm AS agent_nm, "TB_AGENT".agent_desc AS agent_desc, "TB_AGENT".task_no AS task_no, "TB_AGENT".team_nm AS team_nm, "TB_AGENT".charge_nm AS charge_nm, "TB_AGENT".group1_cd AS group1_cd, "TB_AGENT".group2_cd AS group2_cd, "TB_AGENT".agent_status_cd AS agent_status_cd, "TB_AGENT".owner_user_id AS owner_user_id, "TB_AGENT".del_yn AS del_yn, "TB_AGENT".del_dt AS del_dt, "TB_AGENT".del_user_id AS del_user_id, "TB_AGENT".reg_dt AS reg_dt, "TB_AGENT".upd_dt AS upd_dt, "TB_AGENT".reg_user_id AS reg_user_id, "TB_AGENT".upd_user_id AS upd_user_id 
+FROM "TB_AGENT" 
+WHERE "TB_AGENT".del_yn = :del_yn_1) anon_1
+2026-03-15 15:09:58,511 INFO sqlalchemy.engine.Engine [cached since 4.127s ago] {'del_yn_1': 'N'}
+2026-03-15 15:09:58,513 INFO sqlalchemy.engine.Engine SELECT "TB_AGENT".agent_id, "TB_AGENT".agent_nm, "TB_AGENT".agent_desc, "TB_AGENT".task_no, "TB_AGENT".team_nm, "TB_AGENT".charge_nm, "TB_AGENT".group1_cd, "TB_AGENT".group2_cd, "TB_AGENT".agent_status_cd, "TB_AGENT".owner_user_id, "TB_AGENT".del_yn, "TB_AGENT".del_dt, "TB_AGENT".del_user_id, "TB_AGENT".reg_dt, "TB_AGENT".upd_dt, "TB_AGENT".reg_user_id, "TB_AGENT".upd_user_id 
+FROM "TB_AGENT" 
+WHERE "TB_AGENT".del_yn = :del_yn_1 ORDER BY "TB_AGENT".reg_dt DESC
+ OFFSET 0 ROWS
+ FETCH FIRST 20 ROWS ONLY
+2026-03-15 15:09:58,514 INFO sqlalchemy.engine.Engine [generated in 0.00021s] {'del_yn_1': 'N'}
+2026-03-15 15:09:58,516 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     127.0.0.1:51204 - "GET /api/v1/agents/ HTTP/1.1" 200 OK
